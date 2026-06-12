@@ -1,7 +1,9 @@
 # TextLens
 <img width="1918" height="1027" alt="image" src="https://github.com/user-attachments/assets/20d591cd-a183-4594-b0d4-e9e9d4c2d9bd" />
 
-> **Smart Text Classification Engine**
+
+
+**Smart Text Classification Engine**
 
 TextLens is a Machine Learning-powered Email and SMS Classification system that analyzes text messages and predicts whether they are **Spam** or **Safe (Ham)** in real time. Built using Flask, Scikit-Learn, NLP techniques, and TF-IDF vectorization, TextLens delivers highly accurate classifications with a lightweight and efficient architecture.
 
