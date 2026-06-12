@@ -130,13 +130,6 @@ Message:
 Result: SPAM
 Confidence: 94.5%
 ```
-
-> Replace this section with uploaded screenshots inside the repository:
-
-```markdown
-![Dashboard](screenshots/dashboard.png)
-```
-
 ---
 
 ## 🔧 Installation
