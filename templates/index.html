@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextLens - Real-time AI Spam & Threat Classification Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-text">TextLens</span>
+        </div>
+        <nav class="nav">
+            <a href="#" class="nav-link active">Dashboard</a>
+        </nav>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="dashboard-container">
+        <!-- Left Column: Classification Engine -->
+        <section class="left-column">
+            <div class="card engine-card">
+                <h1 class="engine-title">TextLens Classification Engine</h1>
+                <p class="engine-subtitle">Real-time AI classification for potential threats.</p>
+                <p class="engine-accent">Intelligent Classification Powered by Machine Learning.</p>
+                
+                <div class="textarea-wrapper">
+                    <textarea 
+                        id="message-input" 
+                        placeholder="Paste the email content or SMS message here to analyze..." 
+                        maxlength="2000"
+                    ></textarea>
+                    <div id="char-counter" class="char-counter">0 / 2000 characters</div>
+                </div>
+
+                <!-- Sample messages pills -->
+                <div class="sample-pills">
+                    <button class="sample-pill" data-text="URGENT: Win a $1000 Gift Card! Claim your reward now by entering your details here. Offers expire in 2 hours.">
+                        [Sample SMS] Win a $1000 Gift Card!
+                    </button>
+                    <button class="sample-pill" data-text="Hi team, hope you are doing well. Just a quick reminder about our project update meeting today at 3 PM. See you all there.">
+                        [Sample Email] Project update meeting at 3 PM
+                    </button>
+                </div>
+
+                <!-- Scan Button and result -->
+                <div class="action-row">
+                    <button id="scan-btn" class="scan-btn">
+                        <!-- Custom RK plant/shield logo matching screenshot -->
+                        <span class="btn-logo">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" opacity="0.3"/>
+                                <path d="M12 3c-1.2 0-2.4 0.3-3.5 0.8l1.4 1.4C10.7 5.1 11.3 5 12 5c3.9 0 7 3.1 7 7 0 0.7-0.1 1.3-0.2 1.9l1.4 1.4c0.5-1.1 0.8-2.3 0.8-3.5 0-5.5-4.5-10-10-10zm-7 9c0-0.7 0.1-1.3 0.2-1.9L3.8 8.7C3.3 9.8 3 11 3 12.2c0 5.5 4.5 10 10 10 1.2 0 2.4-0.3 3.5-0.8l-1.4-1.4c-0.8 0.3-1.4 0.4-2.1 0.4-3.9 0-7-3.1-7-7z"/>
+                                <path d="M12 6c-3.3 0-6 2.7-6 6 0 0.8 0.2 1.6 0.5 2.3l1.5-1.5C8.0 12.5 8 12.3 8 12c0-2.2 1.8-4 4-4 0.3 0 0.5 0 0.8 0.1l1.5-1.5C13.6 6.2 12.8 6 12 6zm4.5 3.7l-1.5 1.5c0.1 0.3 0.1 0.5 0.1 0.8 0 2.2-1.8 4-4 4-0.3 0-0.5 0-0.8-0.1l-1.5 1.5c0.7 0.4 1.5 0.6 2.3 0.6 3.3 0 6-2.7 6-6 0-0.8-0.2-1.6-0.6-2.3z"/>
+                            </svg>
+                        </span>
+                        <span class="btn-text">Scan for Spam</span>
+                    </button>
+
+                    <!-- Scan Results Overlay/Alert -->
+                    <div id="result-display" class="result-display hidden">
+                        <span class="result-label">Result:</span>
+                        <span id="result-val" class="result-val">SAFE</span>
+                        <span class="result-confidence-label">Confidence:</span>
+                        <span id="result-confidence" class="result-confidence">99.8%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: Info & Status Cards -->
+        <section class="right-column">
+            <!-- Recent Scans Card -->
+            <div class="card recent-scans-card">
+                <div class="card-header">
+                    <span class="header-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-clock"><circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline></svg>
+                    </span>
+                    <h2>Recent Scans</h2>
+                    <button id="clear-btn" class="clear-btn" title="Clear history">Clear</button>
+                </div>
+                <div id="recent-scans-list" class="recent-scans-list">
+                    <!-- Dynamic scan items inserted here -->
+                    <div class="scan-item-skeleton"></div>
+                    <div class="scan-item-skeleton"></div>
+                    <div class="scan-item-skeleton"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
